@@ -13,29 +13,31 @@ Na pasta do projeto:
 mvn spring-boot:run
 ```
 
-A API ficará em `http://localhost:8080`. O banco H2 é em memória: os dados são reiniciados quando a aplicação é encerrada. Console H2: `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:baozistore`, usuário `sa`, senha em branco).
+A API ficará disponível em `http://localhost:8080`. O banco H2 está configurado em memória; os dados são reiniciados quando a aplicação é encerrada. Console H2: `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:baozistore`, usuário `sa`, senha em branco).
 
 ## Estrutura
 - `model`: entidades JPA Cliente, Produto e Pedido.
 - `repository`: interfaces Spring Data JPA para persistência.
 - `service`: regras de validação das referências do Pedido.
 - `controller`: endpoints REST.
-- `exception`: respostas padronizadas para erros 404 e 400.
+- `exception`: tratamento de erros da API.
 
 ## Endpoints
 Para cada recurso (`/api/clientes`, `/api/produtos`, `/api/pedidos`):
 - `POST /api/...` cria (201)
 - `GET /api/...` lista (200)
-- `GET /api/.../{id}` consulta (200 ou 404)
-- `PUT /api/.../{id}` atualiza (200 ou 404)
-- `DELETE /api/.../{id}` exclui (204 ou 404)
+- `GET /api/.../{id}` consulta por ID
+- `PUT /api/.../{id}` atualiza
+- `DELETE /api/.../{id}` exclui (204)
 
-Pedido recebe `clienteId`, `produtoId` e `quantidade`. A API verifica se cliente e produto existem e se a quantidade é positiva.
+O pedido recebe `clienteId`, `produtoId` e `quantidade`. A API valida a existência do cliente e do produto e exige quantidade positiva. A exclusão de cliente ou produto associado a pedido é bloqueada com HTTP 409 Conflict.
 
-## Testes Postman
-Importe `postman/Baozi-Store-API.postman_collection.json`. Inicie a aplicação e execute na ordem: POST Cliente, POST Produto, POST Pedido; em seguida GET geral e GET por ID. Para demonstrar DELETE, execute por último. Os IDs são armazenados automaticamente na coleção após os POST.
+## Requisições Postman
+As requisições estão versionadas em formato YAML do workspace Postman na pasta `postman/Baozi Store API`, separadas por Clientes, Produtos e Pedidos. Abra/sincronize essa pasta como workspace Git no Postman. Os arquivos são definições nativas de requisição YAML; não são uma coleção JSON exportada.
+
+Ordem sugerida dos testes: POST Cliente, POST Produto, POST Pedido; depois GET geral e GET por ID. Para demonstrar a integridade referencial, tente excluir Cliente e Produto enquanto o Pedido existir (HTTP 409); exclua o Pedido e repita as exclusões (HTTP 204).
 
 ## Dados de exemplo
-Cliente: `NomeRU` (substituir pelo nome seguido do RU do aluno); produto: Pãozinho chinês Baozi, preço R$ 8,50, estoque disponível; pedido: 3 unidades.
+Cliente: nome completo do aluno seguido do RU; produto: Baozi Tradicional, preço R$ 8,50, estoque disponível; pedido: 5 unidades.
 
-No Windows, também é possível executar `iniciar-api.bat` após instalar o Maven e configurar o PATH. Se usar IntelliJ IDEA, abra a pasta como projeto Maven e execute a classe `BaoziStoreApiApplication`.
+No Windows, também é possível executar `iniciar-api.bat` após instalar o Maven e configurar o PATH. No IntelliJ IDEA, abra a pasta como projeto Maven e execute a classe `BaoziStoreApiApplication`.
