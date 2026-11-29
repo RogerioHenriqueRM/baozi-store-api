@@ -1,0 +1,7 @@
+$kind: collection
+description: Coleção CRUD para a atividade prática. Execute os POST antes dos pedidos que usam IDs.
+variables:
+  baseUrl: http://localhost:8080
+  clienteId: "1"
+  produtoId: "1"
+  pedidoId: "1"

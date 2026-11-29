@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/produtos/{{produtoId}}"
+method: DELETE
+order: 5000

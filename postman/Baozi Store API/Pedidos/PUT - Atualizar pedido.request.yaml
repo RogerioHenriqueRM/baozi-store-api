@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/pedidos/{{pedidoId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "clienteId": {{clienteId}},
+      "produtoId": {{produtoId}},
+      "quantidade": 4
+    }
+order: 4000

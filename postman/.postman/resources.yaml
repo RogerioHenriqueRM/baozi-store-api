@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: cd99e0ec-1284-4455-8aff-493b4cbb87cb
+
+localResources:
+  collections:
+    - ../Baozi Store API
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../Baozi Store API: c8d2b7d2-1c39-4c40-9f0d-9f74a40e2026

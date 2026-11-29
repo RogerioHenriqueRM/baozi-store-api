@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/clientes/{{clienteId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nome": "NomeRU Atualizado",
+      "clienteDesde": "2026-11-29"
+    }
+order: 4000
